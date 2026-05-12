@@ -10,8 +10,7 @@ def test_query_document_returns_answer():
          patch("services.query.VectorStoreIndex") as mock_vi, \
          patch("services.query.OpenAIEmbedding"), \
          patch("services.query.OpenAI"), \
-         patch("services.query.ChromaVectorStore"), \
-         patch("services.query.StorageContext"):
+         patch("services.query.ChromaVectorStore"):
 
         mock_col.return_value = MagicMock()
         mock_vi.from_vector_store.return_value = mock_index
