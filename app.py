@@ -8,7 +8,7 @@ app = Flask(__name__)
 @app.post("/ingest")
 def ingest():
     data = request.json
-    result = ingest_document(data["file_path"], data["user_id"], data["book_id"])
+    result = ingest_document(data["file_path"], data["user_id"], data["book_id"], data["filename"])
     return jsonify(result), 200
 
 @app.post("/query")
